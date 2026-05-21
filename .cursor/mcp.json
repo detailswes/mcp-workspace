@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "slack": {
+      "command": "node",
+      "args": ["${workspaceFolder}/dist/index.js"],
+      "cwd": "${workspaceFolder}"
+    },
+    "github": {
+      "command": "node",
+      "args": ["${workspaceFolder}/dist/github-entry.js"],
+      "cwd": "${workspaceFolder}"
+    }
+  }
+}
