@@ -383,6 +383,17 @@ mcp_project/
 | Startup validation | `auth.test()` runs on every startup - a wrong token or mismatched workspace ID causes an immediate, clear failure message |
 | Input validation | All tool inputs are validated by Zod before any network call - malformed IDs are rejected with a human-readable error |
 
+### Known accepted risk: `@modelcontextprotocol/server-github`
+
+This package is deprecated on npm (frozen at `2025.4.8`, no future releases) and bundles an old,
+vulnerable nested `@modelcontextprotocol/sdk` (DNS rebinding protection not on by default;
+transitively pulls a vulnerable `@hono/node-server`). Both flagged issues only affect the SDK's
+HTTP/SSE transport. This project never uses it - `github-entry.ts` and `index.ts` both run the
+official server over `StdioServerTransport` only, so the vulnerable code path is never reached.
+Risk is accepted rather than fixed because the only real fix (migrating to GitHub's hosted MCP
+server) would change the auth flow and entry point. Re-evaluate if this project ever adds an
+HTTP-based transport.
+
 ---
 
 ## Contributing
